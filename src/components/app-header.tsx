@@ -24,13 +24,11 @@ export function AppHeader() {
       <SidebarTrigger className="-ml-1" />
       {/* DESIGNER: Replace with your logo asset or SVG; Wise uses green "WISE" wordmark */}
       <div className="flex items-center gap-2">
-        <span className="text-xl font-bold text-primary">WISE</span>
+        <span className="text-xl font-bold text-[var(--wise-action-primary-on)]">WISE</span>
       </div>
       <div className="flex flex-1" />
       <div className="flex items-center gap-2">
-        <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-          Earn €90
-        </Button>
+        <Button size="sm">Earn €90</Button>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" className="flex items-center gap-2">

@@ -5,14 +5,8 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-import { ArrowUpCircle, PlusCircle, ChevronDown } from "lucide-react"
+import { BalanceActions } from "@/components/balance-actions"
+import { ArrowUpCircle, PlusCircle } from "lucide-react"
 
 /**
  * DESIGNER NOTE: Wise-style dashboard — layout and structure only.
@@ -41,31 +35,7 @@ const RECENT_TRANSACTIONS = [
 export default function Home() {
   return (
     <div className="flex flex-1 flex-col gap-8 p-6">
-      {/* Total balance + actions */}
-      <section className="space-y-4">
-        <h2 className="text-sm font-medium text-muted-foreground">Total balance</h2>
-        <p className="text-3xl font-bold tracking-tight">1.00 EUR</p>
-        <div className="flex flex-wrap gap-2">
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Send
-          </Button>
-          <Button size="sm" className="bg-primary text-primary-foreground hover:bg-primary/90">
-            Add money
-          </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button size="sm" variant="outline" className="gap-1">
-                Request
-                <ChevronDown className="size-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="start">
-              <DropdownMenuItem>Request from bank account</DropdownMenuItem>
-              <DropdownMenuItem>Request from card</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        </div>
-      </section>
+      <BalanceActions />
 
       {/* Currency account cards */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -89,7 +59,7 @@ export default function Home() {
           <h2 className="text-lg font-semibold">Transactions</h2>
           <Link
             href="/"
-            className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+            className="text-sm font-semibold text-[#163300] underline underline-offset-4"
           >
             See all
           </Link>
@@ -103,13 +73,21 @@ export default function Home() {
               <div className="min-w-0 flex-1">
                 <p className="font-medium">{tx.name}</p>
                 <p className="text-sm text-muted-foreground">{tx.subtitle}</p>
+              </div>
+              <div className="shrink-0 text-right">
+                <p
+                  className={`font-semibold ${
+                    tx.isCredit ? "text-[#163300]" : "text-foreground"
+                  }`}
+                >
+                  {tx.amount}
+                </p>
                 {tx.subAmount && (
-                  <p className="text-xs text-muted-foreground">{tx.subAmount}</p>
+                  <p className="text-sm font-medium text-muted-foreground">
+                    {tx.subAmount}
+                  </p>
                 )}
               </div>
-              <p className={`shrink-0 text-right font-medium ${tx.isCredit ? "text-primary" : ""}`}>
-                {tx.amount}
-              </p>
             </li>
           ))}
         </ul>

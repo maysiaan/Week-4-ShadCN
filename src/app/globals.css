@@ -45,6 +45,13 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
+  /* Wise semantic spacing (Figma → Tailwind) */
+  --spacing-between-text: 8px;
+  --spacing-content-to-button: 24px;
+  --spacing-between-chips: 8px;
+  /* Text / links (forest green — not lime button fill) */
+  --color-wise-link: var(--wise-content-link);
+  --color-wise-positive: var(--wise-sentiment-positive);
 }
 
 /* ==========================================================================
@@ -60,18 +67,28 @@
    ========================================================================== */
 :root {
   --radius: 0.625rem;
+  --radius-button: 9999px;
+  /* Wise / Figma semantic colours */
+  --wise-action-primary: #9fe870;
+  --wise-action-primary-on: #163300;
+  --wise-action-primary-hover: #cdffad;
+  --wise-action-secondary: rgba(22, 51, 0, 0.08);
+  --wise-action-secondary-on: #0e0f0c;
+  --wise-content-secondary: #5a5e58;
+  --wise-content-link: #163300;
+  --wise-sentiment-positive: #163300;
   --background: #ffffff;
-  --foreground: #252525;
+  --foreground: #0e0f0c;
   --card: #ffffff;
-  --card-foreground: #252525;
+  --card-foreground: #0e0f0c;
   --popover: #ffffff;
-  --popover-foreground: #252525;
-  --primary: #343434;
-  --primary-foreground: #fafafa;
-  --secondary: #f5f5f5;
-  --secondary-foreground: #343434;
+  --popover-foreground: #0e0f0c;
+  --primary: var(--wise-action-primary);
+  --primary-foreground: var(--wise-action-primary-on);
+  --secondary: var(--wise-action-secondary);
+  --secondary-foreground: var(--wise-action-secondary-on);
   --muted: #f5f5f5;
-  --muted-foreground: #737373;
+  --muted-foreground: var(--wise-content-secondary);
   --accent: #f5f5f5;
   --accent-foreground: #343434;
   --destructive: #dc2626;
