@@ -40,9 +40,11 @@ export default function RootLayout({
           <SidebarProvider>
             <AppSidebar />
             <SidebarInset>
-              <AppHeader />
-              {/* DESIGNER: Main content area — padding/layout is in page or a shared wrapper */}
-              {children}
+              <div className="mx-auto flex w-full max-w-[976px] flex-1 flex-col">
+                <AppHeader />
+                {/* DESIGNER: Main content — max width 976px, centered in the sidebar inset */}
+                {children}
+              </div>
             </SidebarInset>
           </SidebarProvider>
         </TooltipProvider>
